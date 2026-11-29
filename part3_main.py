@@ -35,19 +35,19 @@ value_mapping = {
         3: "High School Graduate, GED or Equivalent",
         4: "Some College or AA Degree",
         5: "College Graduate or Above",
-        6: np.nan,  # Refused
+        6: np.nan, # Refused
         7: np.nan  # Don't Know
     },
     "Supplement Intake": {
         1: "Yes",
         2: "No",
-        7: np.nan,  # Refused
-        9: np.nan   # Don't Know
+        7: np.nan, # Refused
+        9: np.nan  # Don't Know
     }
 }
 
 # define age bins and labels for categorization
-age_bins = [-1, 0, 9, 19, 24, 59, float('inf')]
+age_bins = [-1, 1, 10, 20, 25, 60, float('inf')]
 age_labels = [
     'Infants (< 1 year)',
     'Children (1-9 years)',
