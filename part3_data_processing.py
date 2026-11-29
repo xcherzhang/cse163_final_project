@@ -22,13 +22,12 @@ def load_data(demographics: str, supplements: str) -> pd.DataFrame:
     return pd.merge(demo_df, supp_df, on="SEQN")
 
 
-def filter_data(df: pd.DataFrame, demo_columns: list,
-                supl_columns: list) -> pd.DataFrame:
+def filter_data(df: pd.DataFrame, columns: list) -> pd.DataFrame:
     """
     Filter the merged DataFrame to keep only the columns of interest
     for demographic and supplement data. Return the cleaned DataFrame.
     """
-    return df[demo_columns + supl_columns]
+    return df[columns]
 
 
 def replace_column_names(df: pd.DataFrame,
