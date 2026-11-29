@@ -5,9 +5,19 @@ Final Project Part 3 - Report & Code
 
 """
 
+# import libraries
 import numpy as np
 
+# import functions
+from part3_data_processing import load_data, filter_data, replace_column_names, replace_column_values, categorize_age
 
+# global data files
+DEMO2023 = "DEMO_L.xpt"
+SUPL2023 = "DSQTOT_L.xpt"
+DEMO2020 = "P_DEMO.xpt"
+SUPL2020 = "P_DSQTOT.xpt"
+
+# define column mappings for renaming
 column_mapping = {
     "RIDAGEYR": "Age",
     "RIAGENDR": "Gender",
@@ -20,6 +30,7 @@ column_mapping = {
     "DSQTMAGN": "Magnesium (mg)"
 }
 
+# define value mappings for replacing coded values with descriptive labels
 value_mapping = {
     "Gender": {1: "Male", 2: "Female"},
     "Race/Ethnicity": {
@@ -56,3 +67,30 @@ age_labels = [
     'Adults (25-59 years)',
     'Older Adults (60+ years)'
 ]
+
+def main():
+    # load and merge datasets
+    merged_2023 = load_data(DEMO2023, SUPL2023)
+    merged_2020 = load_data(DEMO2020, SUPL2020)
+
+    # filter datasets to keep only columns of interest
+    columns_of_interest = list(column_mapping.keys())
+    filtered_2023 = filter_data(merged_2023, columns_of_interest, [])
+    filtered_2020 = filter_data(merged_2020, columns_of_interest, [])
+
+    # replace column names
+    merged_2023 = replace_column_names(merged_2023, column_mapping)
+    merged_2020 = replace_column_names(merged_2020, column_mapping)
+
+    # replace column values
+    for column, mapping in value_mapping.items():
+        merged_2023 = replace_column_values(merged_2023, column, mapping)
+        merged_2020 = replace_column_values(merged_2020, column, mapping)
+
+    # categorize age into defined groups
+    merged_2023 = categorize_age(merged_2023, age_bins, age_labels)
+    merged_2020 = categorize_age(merged_2020, age_bins, age_labels)
+
+
+if __name__ == "__main__":
+    main()
