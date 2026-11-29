@@ -49,3 +49,15 @@ def replace_column_values(df: pd.DataFrame, column: str,
     """
     df[column] = df[column].replace(value_mapping)
     return df
+
+
+def categorize_age(df: pd.DataFrame,
+                   age_bins: list, age_labels: list) -> pd.DataFrame:
+    """
+    Categorize the age values in the specified column of the DataFrame
+    into defined age groups based on the provided bins and labels.
+    Return the DataFrame with a new column for age categories.
+    """
+    df["Age Category"] = pd.cut(df["Age"], bins=age_bins,
+                                labels=age_labels, right=False)
+    return df
