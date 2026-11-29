@@ -75,8 +75,8 @@ def main():
 
     # filter datasets to keep only columns of interest
     columns_of_interest = list(column_mapping.keys())
-    filtered_2023 = filter_data(merged_2023, columns_of_interest, [])
-    filtered_2020 = filter_data(merged_2020, columns_of_interest, [])
+    filtered_2023 = filter_data(merged_2023, columns_of_interest)
+    filtered_2020 = filter_data(merged_2020, columns_of_interest)
 
     # replace column names
     merged_2023 = replace_column_names(merged_2023, column_mapping)
