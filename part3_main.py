@@ -10,6 +10,7 @@ import numpy as np
 
 # import functions
 from part3_data_processing import load_data, filter_data, replace_column_names, replace_column_values, categorize_age
+from part3_data_analysis import rq1_analysis
 
 # global data files
 DEMO2023 = "DEMO_L.xpt"
@@ -19,7 +20,7 @@ SUPL2020 = "P_DSQTOT.xpt"
 
 # define column mappings for renaming
 column_mapping = {
-    "RIDAGEYR": "Age",
+    "RIDAGEYR": "Age (Not Categorized)",
     "RIAGENDR": "Gender",
     "RIDRETH3": "Race/Ethnicity",
     "DMDEDUC2": "Education Level",
@@ -50,8 +51,8 @@ value_mapping = {
         7: np.nan  # Don't Know
     },
     "Supplement Intake": {
-        1: "Yes",
-        2: "No",
+        1: 1,      # Yes
+        2: 0,      # No
         7: np.nan, # Refused
         9: np.nan  # Don't Know
     }
@@ -79,17 +80,20 @@ def main():
     filtered_2020 = filter_data(merged_2020, columns_of_interest)
 
     # replace column names
-    merged_2023 = replace_column_names(merged_2023, column_mapping)
-    merged_2020 = replace_column_names(merged_2020, column_mapping)
+    df_2023 = replace_column_names(filtered_2023, column_mapping)
+    df_2020 = replace_column_names(filtered_2020, column_mapping)
 
     # replace column values
     for column, mapping in value_mapping.items():
-        merged_2023 = replace_column_values(merged_2023, column, mapping)
-        merged_2020 = replace_column_values(merged_2020, column, mapping)
+        df_2023 = replace_column_values(df_2023, column, mapping)
+        df_2020 = replace_column_values(df_2020, column, mapping)
 
     # categorize age into defined groups
-    merged_2023 = categorize_age(merged_2023, age_bins, age_labels)
-    merged_2020 = categorize_age(merged_2020, age_bins, age_labels)
+    df_2023 = categorize_age(df_2023, age_bins, age_labels)
+    df_2020 = categorize_age(df_2020, age_bins, age_labels)
+
+    # rq1
+    rq1_analysis(df_2023)
 
 
 if __name__ == "__main__":
