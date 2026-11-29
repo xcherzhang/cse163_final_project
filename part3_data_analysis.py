@@ -39,4 +39,4 @@ def rq1_analysis(df: pd.DataFrame) -> None:
         axs[axs_count].set_xlabel(demo)
         axs_count += 1
     
-    plt.savefig(f"Prevalence of Supplement Intake by Demographic Groups.png")
+    plt.savefig(f"prevalence_of_supplement_intake_by_demographic_groups.png")
