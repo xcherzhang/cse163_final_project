@@ -22,10 +22,30 @@ def load_data(demographics: str, supplements: str) -> pd.DataFrame:
     return pd.merge(demo_df, supp_df, on="SEQN")
 
 
-def clean_data(df: pd.DataFrame, demo_columns: list,
-               supl_columns: list) -> pd.DataFrame:
+def filter_data(df: pd.DataFrame, demo_columns: list,
+                supl_columns: list) -> pd.DataFrame:
     """
     Filter the merged DataFrame to keep only the columns of interest
     for demographic and supplement data. Return the cleaned DataFrame.
     """
     return df[demo_columns + supl_columns]
+
+
+def replace_column_names(df: pd.DataFrame,
+                         column_mapping: dict) -> pd.DataFrame:
+    """
+    Replace the column names in the DataFrame based on the provided
+    mapping dictionary. Return the DataFrame with updated column names.
+    """
+    return df.rename(columns=column_mapping)
+
+
+def replace_column_values(df: pd.DataFrame, column: str,
+                          value_mapping: dict) -> pd.DataFrame:
+    """
+    Replace the values in a specific column of the DataFrame based on
+    the provided mapping dictionary. Return the DataFrame with updated
+    column values.
+    """
+    df[column] = df[column].replace(value_mapping)
+    return df
