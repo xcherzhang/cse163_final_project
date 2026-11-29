@@ -5,6 +5,9 @@ Final Project Part 3 - Report & Code
 
 """
 
+import numpy as np
+
+
 column_mapping = {
     "RIDAGEYR": "Age",
     "RIAGENDR": "Gender",
@@ -32,7 +35,7 @@ value_mapping = {
         3: "High School Graduate, GED or Equivalent",
         4: "Some College or AA Degree",
         5: "College Graduate or Above",
-        6: np.nan  # Refused
+        6: np.nan,  # Refused
         7: np.nan  # Don't Know
     },
     "Supplement Intake": {
