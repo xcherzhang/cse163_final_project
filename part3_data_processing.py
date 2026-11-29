@@ -57,6 +57,6 @@ def categorize_age(df: pd.DataFrame,
     into defined age groups based on the provided bins and labels.
     Return the DataFrame with a new column for age categories.
     """
-    df["Age Category"] = pd.cut(df["Age"], bins=age_bins,
+    df["Age"] = pd.cut(df["Age (Not Categorized)"], bins=age_bins,
                                 labels=age_labels, right=False)
     return df
