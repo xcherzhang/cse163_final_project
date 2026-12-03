@@ -22,7 +22,7 @@ SUPL2020 = "P_DSQTOT.xpt"
 column_mapping = {
     "RIDAGEYR": "Age (Not Categorized)",
     "RIAGENDR": "Gender",
-    "RIDRETH3": "Race/Ethnicity",
+    "RIDRETH3": "Race or Ethnicity",
     "DMDEDUC2": "Education Level",
     "DSD010": "Supplement Intake",
     "DSQTVC": "Vitamin C (mg)",
@@ -34,12 +34,13 @@ column_mapping = {
 # define value mappings for replacing coded values with descriptive labels
 value_mapping = {
     "Gender": {1: "Male", 2: "Female"},
-    "Race/Ethnicity": {
+    "Race or Ethnicity": {
         1: "Mexican American",
         2: "Other Hispanic",
         3: "Non-Hispanic White",
         4: "Non-Hispanic Black",
-        5: "Other Race (Including Multi-Racial)"
+        6: "Non-Hispanic Asian",
+        7: "Other Race (Including Multi-Racial)"
     },
     "Education Level": {
         1: "Less than 9th Grade",
@@ -47,8 +48,8 @@ value_mapping = {
         3: "High School Graduate, GED or Equivalent",
         4: "Some College or AA Degree",
         5: "College Graduate or Above",
-        6: np.nan, # Refused
-        7: np.nan  # Don't Know
+        7: np.nan, # Refused
+        9: np.nan  # Don't Know
     },
     "Supplement Intake": {
         1: 1,      # Yes
