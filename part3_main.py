@@ -10,7 +10,7 @@ import numpy as np
 
 # import functions
 from part3_data_processing import load_data, filter_data, replace_column_names, replace_column_values, categorize_age
-from part3_data_analysis import rq1_analysis
+from part3_data_analysis import rq1_analysis, rq1_visualization, rq2_analysis, rq2_visualization
 
 # global data files
 DEMO2023 = "DEMO_L.xpt"
@@ -93,9 +93,15 @@ def main():
     df_2023 = categorize_age(df_2023, age_bins, age_labels)
     df_2020 = categorize_age(df_2020, age_bins, age_labels)
 
-    # rq1
-    rq1_analysis(df_2023)
+    # rq1 analysis and visualization
+    # rq1_df = rq1_analysis(df_2023)
+    # print(rq1_df)
+    # rq1_visualization(rq1_df)
 
+    # rq2 analysis and visualization
+    # rq2_df = rq2_analysis(df_2023)
+    # print(rq2_df)
+    rq2_visualization(df_2023)
 
 if __name__ == "__main__":
     main()
