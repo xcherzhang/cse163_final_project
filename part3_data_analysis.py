@@ -55,10 +55,11 @@ def rq1_analysis(df: pd.DataFrame) -> pd.DataFrame:
     return df_rq1
 
 
-def rq1_visualization(df_rq1: pd.DataFrame) -> None:
+def rq1_visualization(df_rq1: pd.DataFrame, year: int) -> None:
     """
-    Take in a DataFrame containing demographic and supplement intake information,
-    and visualize the prevalence of supplement intake by demographics in bar plots.
+    Take in a DataFrame containing demographic and supplement intake information
+    and survey year, visualize the prevalence of supplement intake by demographics
+    in bar plots.
     """
     # set up the figure and axes for the bar plots
     fig, axs = plt.subplots(nrows=1, ncols=4, figsize=(30, 4))
@@ -90,7 +91,7 @@ def rq1_visualization(df_rq1: pd.DataFrame) -> None:
 
         axs_count += 1
     
-    plt.savefig(f"prevalence_of_supplement_intake_by_demographic_groups.png")
+    plt.savefig(f"rq1_{year}_prevalence_by_demographics.png")
 
 
 def rq2_analysis(df: pd.DataFrame) -> pd.DataFrame:
@@ -127,10 +128,11 @@ def rq2_analysis(df: pd.DataFrame) -> pd.DataFrame:
     return df_rq2
 
 
-def rq2_visualization(df: pd.DataFrame) -> None:
+def rq2_visualization(df: pd.DataFrame, year: int, outlier: bool = False) -> None:
     """
     Take in a DataFrame containing demographic and supplement intake information,
-    and visualize the intake of vitamin C, vitamin D, calcium, and magnesium
+    a True or False value indicating whether to include outliers in the box plots,
+    and survey year. Visualize the intake of vitamin C, vitamin D, calcium, and magnesium
     by demographic groups by graphing individual observations along with the box plots.
     """
     # visualize the distribution and statistics of
@@ -142,13 +144,14 @@ def rq2_visualization(df: pd.DataFrame) -> None:
 
         for demo in demographics:
 
+            # forgive the commented-out stripplot code for plot readability
             # sns.stripplot(data=df, x=demo, y=supp, ax=axs[axs_count],
             #               alpha=0.1, jitter=True, hue=demo, palette="dark:black",
             #               legend=False)
 
             sns.boxplot(data=df, x=demo, y=supp, ax=axs[axs_count],
                         hue=demo, palette="colorblind", legend=False,
-                        width=0.5, showfliers=False)
+                        width=0.5, showfliers=outlier)
 
             sns.pointplot(data=df, x=demo, y=supp, ax=axs[axs_count],
                           color="black", marker="D", errorbar=("ci", 95),
@@ -166,4 +169,4 @@ def rq2_visualization(df: pd.DataFrame) -> None:
 
             axs_count += 1
 
-        plt.savefig(f"{supp.lower()}_by_demographic_groups.png")
+        plt.savefig(f"rq2_{year}_{supp.lower()}_{'with_outliers' if outlier else 'without_outliers'}.png")
