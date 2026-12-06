@@ -94,14 +94,17 @@ def main():
     df_2020 = categorize_age(df_2020, age_bins, age_labels)
 
     # rq1 analysis and visualization
-    # rq1_df = rq1_analysis(df_2023)
-    # print(rq1_df)
-    # rq1_visualization(rq1_df)
+    df_rq1 = rq1_analysis(df_2023)
+    print(df_rq1)
+    rq1_visualization(df_rq1, year=2023)
 
     # rq2 analysis and visualization
-    # rq2_df = rq2_analysis(df_2023)
-    # print(rq2_df)
-    rq2_visualization(df_2023)
+    df_rq2 = rq2_analysis(df_2023)
+    print(df_rq2)
+    # visualize with outliers
+    rq2_visualization(df_2023, year=2023, outlier=True)
+    # visualize without outliers
+    rq2_visualization(df_2023, year=2023, outlier=False)
 
 if __name__ == "__main__":
     main()
