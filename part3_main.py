@@ -10,13 +10,17 @@ import numpy as np
 
 # import functions
 from part3_data_processing import load_data, filter_data, replace_column_names, replace_column_values, categorize_age
-from part3_data_analysis import rq1_analysis, rq1_visualization, rq2_analysis, rq2_visualization
+from part3_data_analysis import rq1_analysis, rq1_visualization, rq2_analysis, rq2_visualization, rq3_analysis, rq3_visualization
 
 # global data files
 DEMO2023 = "DEMO_L.xpt"
 SUPL2023 = "DSQTOT_L.xpt"
 DEMO2020 = "P_DEMO.xpt"
 SUPL2020 = "P_DSQTOT.xpt"
+
+# demographic and supplement and supplement intake columns of interest
+demographics = ["Age", "Gender", "Race or Ethnicity", "Education Level"]
+supplements = ["Vitamin C (mg)", "Vitamin D (mcg)", "Calcium (mg)", "Magnesium (mg)"]
 
 # define column mappings for renaming
 column_mapping = {
@@ -94,17 +98,25 @@ def main():
     df_2020 = categorize_age(df_2020, age_bins, age_labels)
 
     # rq1 analysis and visualization
-    df_rq1 = rq1_analysis(df_2023)
+    df_rq1 = rq1_analysis(df_2023, demographics)
     print(df_rq1)
-    rq1_visualization(df_rq1, year=2023)
+    rq1_visualization(df_rq1, demographics, year=2023)
 
     # rq2 analysis and visualization
-    df_rq2 = rq2_analysis(df_2023)
+    df_rq2 = rq2_analysis(df_2023, demographics, supplements)
     print(df_rq2)
     # visualize with outliers
-    rq2_visualization(df_2023, year=2023, outlier=True)
+    rq2_visualization(df_2023, demographics, supplements, year=2023, outlier=True)
     # visualize without outliers
-    rq2_visualization(df_2023, year=2023, outlier=False)
+    rq2_visualization(df_2023, demographics, supplements, year=2023, outlier=False)
+
+    #rq3 analysis and visualization
+    survey_data = {2023: df_2023,
+                   2020: df_2020}
+    df_rq3 = rq3_analysis(survey_data, "Age", supplements)
+    print(df_rq3)
+    # rq3_visualization(df_rq3, demographics, supplements)
+
 
 if __name__ == "__main__":
     main()
