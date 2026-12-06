@@ -11,10 +11,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import textwrap
 
-
-# demographic and supplement and supplement intake columns of interest
-demographics = ["Age", "Gender", "Race or Ethnicity", "Education Level"]
-supplements = ["Vitamin C (mg)", "Vitamin D (mcg)", "Calcium (mg)", "Magnesium (mg)"]
+sns.set_theme(style="whitegrid")
 
 
 def wrap_labels(ax, width):
@@ -29,9 +26,9 @@ def wrap_labels(ax, width):
     ax.set_xticks(ax.get_xticks(), labels, rotation=0, ha='center')
 
 
-def rq1_analysis(df: pd.DataFrame) -> pd.DataFrame:
+def rq1_analysis(df: pd.DataFrame, demographics: list[str]) -> pd.DataFrame:
     """
-    Take in a DataFrame containg demographic and supplement intake information,
+    Take in a DataFrame containing demographic and supplement intake information,
     calculate the prevalence of supplement intake by demographics,
     and return a DataFrame containing the results.
     """
@@ -55,7 +52,8 @@ def rq1_analysis(df: pd.DataFrame) -> pd.DataFrame:
     return df_rq1
 
 
-def rq1_visualization(df_rq1: pd.DataFrame, year: int) -> None:
+def rq1_visualization(df_rq1: pd.DataFrame, demographics: list[str],
+                      year: int) -> None:
     """
     Take in a DataFrame containing demographic and supplement intake information
     and survey year, visualize the prevalence of supplement intake by demographics
@@ -94,7 +92,8 @@ def rq1_visualization(df_rq1: pd.DataFrame, year: int) -> None:
     plt.savefig(f"rq1_{year}_prevalence_by_demographics.png")
 
 
-def rq2_analysis(df: pd.DataFrame) -> pd.DataFrame:
+def rq2_analysis(df: pd.DataFrame, demographics: list[str],
+                 supplements: list[str]) -> pd.DataFrame:
     """
     Take in a DataFrame containing demographic and supplement intake information,
     calculate the statistics of vitamin C, vitamin D, calcium, and magnesium intake
@@ -128,7 +127,9 @@ def rq2_analysis(df: pd.DataFrame) -> pd.DataFrame:
     return df_rq2
 
 
-def rq2_visualization(df: pd.DataFrame, year: int, outlier: bool = False) -> None:
+def rq2_visualization(df: pd.DataFrame, demographics: list[str],
+                      supplements: list[str], year: int,
+                      outlier: bool = False) -> None:
     """
     Take in a DataFrame containing demographic and supplement intake information,
     a True or False value indicating whether to include outliers in the box plots,
@@ -138,6 +139,7 @@ def rq2_visualization(df: pd.DataFrame, year: int, outlier: bool = False) -> Non
     # visualize the distribution and statistics of
     # vitamin C, vitamin D, calcium, and magnesium intake
     for supp in supplements:
+
         # set up the figure and axes for each supplement
         fig, axs = plt.subplots(nrows=1, ncols=4, figsize=(30, 4))
         axs_count = 0
@@ -170,3 +172,112 @@ def rq2_visualization(df: pd.DataFrame, year: int, outlier: bool = False) -> Non
             axs_count += 1
 
         plt.savefig(f"rq2_{year}_{supp.lower()}_{'with_outliers' if outlier else 'without_outliers'}.png")
+
+
+def rq3_analysis(survey_data: dict, demo: str,
+                 supplements: list[str]) -> pd.DataFrame:
+    """
+    Take in a dictionary containing survey data for 2020 and 2023,
+    a demographic column of interest, and a list of supplement columns of interest.
+    Calculate the prevalence of supplement intake and mean supplement intake by group
+    for each survey year, and return a DataFrame containing the results.
+    """
+    df_lst = []
+
+    for year, df in survey_data.items():
+
+        # calculate supplement prevalence
+        df_prevalence = rq1_analysis(df, [demo])
+
+        # calculate mean supplement intake by group
+        df_mean = df.groupby(demo)[supplements].mean().reset_index()
+        df_mean = df_mean.rename(columns={
+            demo: "Group",
+            **{supp: f"Mean {supp}" for supp in supplements}
+        })
+
+        # merge prevalence and mean intake
+        df_result = pd.merge(
+            df_prevalence[["Group", "Prevalence"]],
+            df_mean,
+            on="Group",
+            how="outer"
+        )
+
+        # add year column to the result
+        df_result["Year"] = year
+
+        # store the one survey result in the list
+        df_lst.append(df_result)
+
+    # merge results from both survey periods
+    df_rq3 = pd.concat(df_lst, ignore_index=True)
+
+    # calculate prevalence differences
+    mask_2023 = df_rq3["Year"] == 2023
+    mask_2020 = df_rq3["Year"] == 2020
+    df_rq3["Prevalence Difference"] = df_rq3.loc[mask_2023, "Prevalence"].values - df_rq3.loc[mask_2020, "Prevalence"].values
+
+    # calculate mean intake differences
+    for supp in supplements:
+        df_rq3[f"Mean {supp} Difference"] = df_rq3.loc[mask_2023, f"Mean {supp}"].values - df_rq3.loc[mask_2020, f"Mean {supp}"].values
+
+    return df_rq3
+
+
+def rq3_difference(df_rq3: pd.DataFrame, demo: str, supplements: list[str]) -> pd.DataFrame:
+    """
+    Take in a DataFrame containing the results of RQ3 analysis,
+    a demographic column of interest, and a list of supplement columns of interest.
+    Calculate the prevalence differences and mean intake differences by group
+    for each supplement, and return a DataFrame containing the results.
+    """
+    # create new df recording prevalence differences and mean intake differences by group
+    df_diff = pd.DataFrame()
+
+    # calculate prevalence differences and mean intake differences by group
+    for supp in supplements:
+        grouped = df_rq3.groupby("Group")[["Prevalence Difference", f"Mean {supp} Difference"]].mean().reset_index()
+        grouped["Demographics"] = demo
+        grouped["Supplement"] = supp
+        df_diff = pd.concat([df_diff, grouped], ignore_index=True)
+
+    # reorder the columns for better readability
+    df_diff = df_diff[["Supplement", "Demographics", "Group",
+                       "Prevalence Difference", f"Mean {supp} Difference"]]
+
+    return df_diff
+
+
+def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
+                      supplements: list[str]) -> None:
+        """
+        Take in a DataFrame containing the results of RQ3 analysis,
+        a demographic column of interest, and a list of supplement columns of interest.
+        Visualize the prevalence differences and mean intake differences by group
+        for each supplement in bar plots.
+        """
+        # set up the figure and axes for the bar plots
+        fig, axs = plt.subplots(nrows=1, ncols=5, figsize=(30, 4))
+    
+        sns.barplot(data=df_rq3, x="Group", y="Prevalence",
+                    ax=axs[0], width=0.5, hue="Year", legend=True,
+                    palette="colorblind")
+
+        axs[0].set_title(f"Prevalence of Supplement Intake by {demo}")
+        axs[0].set_ylabel("Supplement Intake Prevalence (%)")
+        axs[0].set(xlabel=None)
+
+        # add bar labels to the bars
+        for container in axs[0].containers:
+            axs[0].bar_label(container, fmt="%.1f", padding=3)
+        
+        # wrap the x-axis labels to avoid overlap
+        wrap_labels(axs[axs_count], 15)
+        
+        # adjust the layout to prevent overlap
+        plt.tight_layout()
+        
+        axs_count += 1
+            
+        plt.savefig(f"rq1_{year}_prevalence_by_demographics.png")
