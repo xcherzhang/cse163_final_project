@@ -57,8 +57,9 @@ def rq1_analysis(df: pd.DataFrame, demographics: list[str]) -> pd.DataFrame:
 
     # reorder the columns for better readability
     df_rq1 = pd.concat(result, ignore_index=True)
+    df_rq1["No Responses"] = df_rq1["Total Responses"] - df_rq1["Yes Responses"]
     df_rq1 = df_rq1[["Demographics", "Group", "Yes Responses",
-                     "Total Responses", "Prevalence"]]
+                     "No Responses", "Total Responses", "Prevalence"]]
 
     return df_rq1
 
@@ -327,7 +328,7 @@ def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
         wrap_labels(axs[i + 1], 15)
 
     plt.tight_layout()
-    plt.savefig("rq3_visualization.png")
+    plt.savefig("rq3_survey_period_difference.png")
     plt.close(fig)
 
 
