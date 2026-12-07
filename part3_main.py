@@ -12,17 +12,12 @@ mean supplement intake, and differences between survey periods.
 """
 
 # import libraries
-import numpy as np
 import part3_configuration as cfg
 from part3_data_processing import prepare_data
-from part3_data_processing import (load_data, filter_data,
-                                   replace_column_names,
-                                   replace_column_values,
-                                   categorize_age)
 from part3_data_analysis import (rq1_analysis, rq1_visualization,
                                  rq2_analysis, rq2_visualization,
                                  rq3_analysis, rq3_difference,
-                                 rq3_visualization)
+                                 rq3_sample_size, rq3_visualization)
 
 
 def main():
@@ -55,6 +50,9 @@ def main():
           " by Age Group (2021-2023 vs 2017-2020)")
     print(df_diff)
     rq3_visualization(df_rq3, "Age", cfg.supplements)
+    df_sample_size = rq3_sample_size(survey_data, "Age", cfg.supplements)
+    print("\nRQ3: Sample Size by Age Group (2021-2023)")
+    print(df_sample_size)
 
 
 if __name__ == "__main__":
