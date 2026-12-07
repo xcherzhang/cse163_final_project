@@ -3,22 +3,23 @@ Cher Zhang
 CSE 163 AA
 Final Project Part 3 - Report & Code
 
-This program creates dataframe by merging demographic and dietary
-supplement data from NHANES 2023 and 2020 datasets. It includes
-functions to load, merge, and filter the columns of interest
-for further data analysis.
+This module contains functions for loading, merging, filtering, renaming,
+recoding, and categorizing age in the NHANES survey data. It provides a
+pipeline for preparing the data for analysis and visualization in the main
+script.
 """
 
 import pandas as pd
+import part3_configuration as cfg
 
 
-def load_data(demographics: str, supplements: str) -> pd.DataFrame:
+def load_data(demo_file: str, supl_file: str) -> pd.DataFrame:
     """
     Load demographic and supplement data from SAS files and merge them
     on the respondent identifier "SEQN" column. Return the merged DataFrame.
     """
-    demo_df = pd.read_sas(demographics)
-    supp_df = pd.read_sas(supplements)
+    demo_df = pd.read_sas(demo_file)
+    supp_df = pd.read_sas(supl_file)
     return pd.merge(demo_df, supp_df, on="SEQN")
 
 
@@ -60,3 +61,18 @@ def categorize_age(df: pd.DataFrame,
     df["Age"] = pd.cut(df["Age (Not Categorized)"], bins=age_bins,
                                 labels=age_labels, right=False)
     return df
+
+
+def prepare_data(demo_file: str, supl_file: str) -> pd.DataFrame:
+    """
+    Load, merge, filter, rename, recode, and age-categorize one survey
+    period, and return the cleaned DataFrame.
+    """
+    df = load_data(demo_file, supl_file)
+    df = filter_data(df, list(cfg.column_mapping.keys()))
+    df = replace_column_names(df, cfg.column_mapping)
+
+    for column, mapping in cfg.value_mapping.items():
+        df = replace_column_values(df, column, mapping)
+
+    return categorize_age(df, cfg.age_bins, cfg.age_labels)
