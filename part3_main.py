@@ -9,8 +9,14 @@ Final Project Part 3 - Report & Code
 import numpy as np
 
 # import functions
-from part3_data_processing import load_data, filter_data, replace_column_names, replace_column_values, categorize_age
-from part3_data_analysis import rq1_analysis, rq1_visualization, rq2_analysis, rq2_visualization, rq3_analysis, rq3_difference, rq3_visualization
+from part3_data_processing import (load_data, filter_data,
+                                   replace_column_names,
+                                   replace_column_values,
+                                   categorize_age)
+from part3_data_analysis import (rq1_analysis, rq1_visualization,
+                                 rq2_analysis, rq2_visualization,
+                                 rq3_analysis, rq3_difference,
+                                 rq3_visualization)
 
 # global data files
 DEMO2023 = "DEMO_L.xpt"
@@ -20,7 +26,8 @@ SUPL2020 = "P_DSQTOT.xpt"
 
 # demographic and supplement and supplement intake columns of interest
 demographics = ["Age", "Gender", "Race or Ethnicity", "Education Level"]
-supplements = ["Vitamin C (mg)", "Vitamin D (mcg)", "Calcium (mg)", "Magnesium (mg)"]
+supplements = ["Vitamin C (mg)", "Vitamin D (mcg)",
+               "Calcium (mg)", "Magnesium (mg)"]
 
 # define column mappings for renaming
 column_mapping = {
@@ -52,14 +59,14 @@ value_mapping = {
         3: "High School Graduate, GED or Equivalent",
         4: "Some College or AA Degree",
         5: "College Graduate or Above",
-        7: np.nan, # Refused
-        9: np.nan  # Don't Know
+        7: np.nan,  # Refused
+        9: np.nan   # Don't Know
     },
     "Supplement Intake": {
-        1: 1,      # Yes
-        2: 0,      # No
-        7: np.nan, # Refused
-        9: np.nan  # Don't Know
+        1: 1,       # Yes
+        2: 0,       # No
+        7: np.nan,  # Refused
+        9: np.nan   # Don't Know
     }
 }
 
@@ -73,6 +80,7 @@ age_labels = [
     'Adults (25-59 years)',
     'Older Adults (60+ years)'
 ]
+
 
 def main():
     # load and merge datasets
@@ -106,11 +114,13 @@ def main():
     # df_rq2 = rq2_analysis(df_2023, demographics, supplements)
     # print(df_rq2)
     # visualize with outliers
-    # rq2_visualization(df_2023, demographics, supplements, year="2021-2023", outlier=True)
+    # rq2_visualization(df_2023, demographics, supplements,
+    #                   year="2021-2023", outlier=True)
     # visualize without outliers
-    # rq2_visualization(df_2023, demographics, supplements, year="2021-2023", outlier=False)
+    # rq2_visualization(df_2023, demographics, supplements,
+    #                   year="2021-2023", outlier=False)
 
-    #rq3 analysis and visualization
+    # rq3 analysis and visualization
     survey_data = {"2021-2023": df_2023,
                    "2017-2020": df_2020}
     df_rq3 = rq3_analysis(survey_data, "Age", supplements)
