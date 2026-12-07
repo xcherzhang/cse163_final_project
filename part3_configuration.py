@@ -10,7 +10,6 @@ and age categorization settings used in data processing and analysis.
 
 import numpy as np
 
-
 # global data files
 DEMO2023 = "DEMO_L.xpt"
 SUPL2023 = "DSQTOT_L.xpt"
