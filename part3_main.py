@@ -10,7 +10,7 @@ import numpy as np
 
 # import functions
 from part3_data_processing import load_data, filter_data, replace_column_names, replace_column_values, categorize_age
-from part3_data_analysis import rq1_analysis, rq1_visualization, rq2_analysis, rq2_visualization, rq3_analysis, rq3_visualization
+from part3_data_analysis import rq1_analysis, rq1_visualization, rq2_analysis, rq2_visualization, rq3_analysis, rq3_difference, rq3_visualization
 
 # global data files
 DEMO2023 = "DEMO_L.xpt"
@@ -98,24 +98,25 @@ def main():
     df_2020 = categorize_age(df_2020, age_bins, age_labels)
 
     # rq1 analysis and visualization
-    df_rq1 = rq1_analysis(df_2023, demographics)
-    print(df_rq1)
-    rq1_visualization(df_rq1, demographics, year=2023)
+    # df_rq1 = rq1_analysis(df_2023, demographics)
+    # print(df_rq1)
+    # rq1_visualization(df_rq1, demographics, year="2021-2023")
 
     # rq2 analysis and visualization
-    df_rq2 = rq2_analysis(df_2023, demographics, supplements)
-    print(df_rq2)
+    # df_rq2 = rq2_analysis(df_2023, demographics, supplements)
+    # print(df_rq2)
     # visualize with outliers
-    rq2_visualization(df_2023, demographics, supplements, year=2023, outlier=True)
+    # rq2_visualization(df_2023, demographics, supplements, year="2021-2023", outlier=True)
     # visualize without outliers
-    rq2_visualization(df_2023, demographics, supplements, year=2023, outlier=False)
+    # rq2_visualization(df_2023, demographics, supplements, year="2021-2023", outlier=False)
 
     #rq3 analysis and visualization
-    survey_data = {2023: df_2023,
-                   2020: df_2020}
+    survey_data = {"2021-2023": df_2023,
+                   "2017-2020": df_2020}
     df_rq3 = rq3_analysis(survey_data, "Age", supplements)
-    print(df_rq3)
-    # rq3_visualization(df_rq3, demographics, supplements)
+    df_diff = rq3_difference(df_rq3, supplements)
+    print(df_diff)
+    rq3_visualization(df_rq3, "Age", supplements)
 
 
 if __name__ == "__main__":
