@@ -11,7 +11,7 @@ for the three research questions, including prevalence of supplement intake,
 mean supplement intake, and differences between survey periods.
 """
 
-# import libraries
+# import libraries and functions for data analysis
 import part3_configuration as cfg
 from part3_data_processing import prepare_data
 from part3_data_analysis import (rq1_analysis, rq1_visualization,
@@ -26,14 +26,14 @@ def main():
 
     # rq1 analysis and visualization
     df_rq1 = rq1_analysis(df_2023, cfg.demographics)
-    print("RQ1: Prevalence of Supplement Intake by Demographics (2021-2023)")
-    print(df_rq1)
+    df_rq1.to_csv("rq1_analysis_results.csv", index=False)
+
     rq1_visualization(df_rq1, cfg.demographics, year="2021-2023")
 
     # rq2 analysis and visualization
     df_rq2 = rq2_analysis(df_2023, cfg.demographics, cfg.supplements)
-    print("\nRQ2: Mean Supplement Intake by Demographics (2021-2023)")
-    print(df_rq2)
+    df_rq2.to_csv("rq2_analysis_results.csv", index=False)
+
     # visualize with outliers
     rq2_visualization(df_2023, cfg.demographics, cfg.supplements,
                       year="2021-2023", outlier=True)
@@ -46,13 +46,12 @@ def main():
                    "2017-2020": df_2020}
     df_rq3 = rq3_analysis(survey_data, "Age", cfg.supplements)
     df_diff = rq3_difference(df_rq3, cfg.supplements)
-    print("\nRQ3: Mean Supplement Intake Differences"
-          " by Age Group (2021-2023 vs 2017-2020)")
-    print(df_diff)
+    df_diff.to_csv("rq3_analysis_results.csv", index=False)
+
     rq3_visualization(df_rq3, "Age", cfg.supplements)
+
     df_sample_size = rq3_sample_size(survey_data, "Age", cfg.supplements)
-    print("\nRQ3: Sample Size by Age Group (2021-2023)")
-    print(df_sample_size)
+    df_sample_size.to_csv("rq3_sample_size.csv", index=False)
 
 
 if __name__ == "__main__":
