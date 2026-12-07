@@ -3,6 +3,11 @@ Cher Zhang
 CSE 163 AA
 Final Project Part 3 - Report & Code
 
+This module contains functions for analysis and visualization of
+the NHANES survey data. It includes functions to calculate prevalence
+and mean supplement intake by demographics, as well as differences
+between survey periods. The results are visualized using bar plots
+and box plots, with options to include or exclude outliers.
 """
 
 # import libraries
@@ -16,12 +21,15 @@ sns.set_theme(style="whitegrid")
 
 def wrap_labels(ax: plt.Axes, width: int | float) -> None:
     """
-    Wrap the x-axis labels of a given axis to a specified width.
+    Wrap the x-axis labels of a given axis to a specified width,
+    starting a new line after each space.
     """
     labels = []
     for label in ax.get_xticklabels():
-        text = label.get_text()
-        labels.append(textwrap.fill(text, width))
+        text = label.get_text().replace(" (", "\n(")
+        wrapped = "\n".join(textwrap.fill(part, width)
+                            for part in text.split("\n"))
+        labels.append(wrapped)
 
     ax.set_xticks(ax.get_xticks(), labels, rotation=0, ha='center')
 
