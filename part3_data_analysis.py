@@ -329,3 +329,49 @@ def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
     plt.tight_layout()
     plt.savefig("rq3_visualization.png")
     plt.close(fig)
+
+
+def rq3_sample_size(survey_data: dict[str, pd.DataFrame], demo: str,
+                    supplements: list[str]) -> pd.DataFrame:
+    """
+    Take in a dictionary containing survey data for 2017-2020 and 2021-2023,
+    a demographic column of interest, and a list of supplement columns of
+    interest. Calculate the sample size (number of responses) for each
+    demographic group and supplement, and return a DataFrame containing
+    the results.
+    """
+    result = []
+
+    for year, df in survey_data.items():
+
+        # calculate supplement prevalence
+        df_prevalence = rq1_analysis(df, [demo])
+
+        # calculate mean supplement intake by group
+        df_mean = df.groupby(demo)[supplements].count().reset_index()
+        df_mean = df_mean.rename(columns={
+            demo: "Group",
+            **{supp: f"# Responses to {supp}" for supp in supplements}
+        })
+
+        # merge prevalence and mean intake
+        df_result = pd.merge(
+            df_prevalence[["Group", "Total Responses"]],
+            df_mean,
+            on="Group",
+            how="outer"
+        )
+
+        # add year column to the result
+        df_result["Survey Year"] = year
+
+        # store the one survey result in the list
+        result.append(df_result)
+
+    # merge results from both survey periods
+    df_sample_size = pd.concat(result, ignore_index=True)
+    df_sample_size = df_sample_size.rename(columns={
+        "Total Responses": "# Responses to Supplement Intake"
+        })
+
+    return df_sample_size
