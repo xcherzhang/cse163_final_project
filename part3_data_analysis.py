@@ -77,20 +77,24 @@ def rq1_analysis(df: pd.DataFrame, demographics: list[str]) -> pd.DataFrame:
     return df_rq1
 
 
-def rq1_visualization(df_rq1: pd.DataFrame, demographics: list[str]) -> None:
+def rq1_visualization(df_rq1: pd.DataFrame,
+                      demographics: list[str],
+                      filename: str) -> None:
     """
     Visualize the prevalence of supplement intake across demographic groups.
 
     Args:
     - df_rq1: a DataFrame containing rq1_analysis result.
     - demographics: a list of demographic characteristics.
+    - filename: a string represents the name for the png file.
 
     Saves:
     - a png file containing bar plots visualizing the prevalence
       of supplement intake across demographic groups.
     """
     # set up the figure and axes for the bar plots
-    fig, axs = plt.subplots(nrows=1, ncols=len(demographics), figsize=(30, 4))
+    fig, axs = plt.subplots(nrows=1, ncols=len(demographics),
+                            figsize=(30, 4), squeeze=False)
 
     # visualize the prevalence of supplement intake by demographics
     for i, demo in enumerate(demographics):
@@ -98,28 +102,29 @@ def rq1_visualization(df_rq1: pd.DataFrame, demographics: list[str]) -> None:
         demo_mask = df_rq1["Demographics"] == demo
 
         sns.barplot(data=df_rq1[demo_mask], x="Group", y="Prevalence",
-                    ax=axs[i], width=0.5,
+                    ax=axs[0, i], width=0.5,
                     hue="Group", legend=False, palette="colorblind")
 
-        axs[i].set_ylim(0, 100)
-        axs[i].set_title(f"Prevalence of Supplement Intake by {demo}")
-        axs[i].set_ylabel("Supplement Intake Prevalence (%)")
-        axs[i].set(xlabel=None)
+        axs[0, i].set_ylim(0, 100)
+        axs[0, i].set_title(f"Prevalence of Supplement Intake by {demo}")
+        axs[0, i].set_ylabel("Supplement Intake Prevalence (%)")
+        axs[0, i].set(xlabel=None)
 
         # add bar labels to the bars
-        for container in axs[i].containers:
-            axs[i].bar_label(container, fmt="%.1f", padding=3)
+        for container in axs[0, i].containers:
+            axs[0, i].bar_label(container, fmt="%.1f", padding=3)
 
         # wrap the x-axis labels to avoid overlap
-        wrap_labels(axs[i], 15)
+        wrap_labels(axs[0, i], 15)
 
     # adjust the layout to prevent overlap
     plt.tight_layout()
-    plt.savefig("rq1_prevalence_by_demographics.png")
+    plt.savefig(filename)
     plt.close(fig)
 
 
-def rq2_analysis(df: pd.DataFrame, demographics: list[str],
+def rq2_analysis(df: pd.DataFrame,
+                 demographics: list[str],
                  supplements: list[str]) -> pd.DataFrame:
     """
     Calculate descriptive statistics of supplement intake across
@@ -168,8 +173,10 @@ def rq2_analysis(df: pd.DataFrame, demographics: list[str],
     return df_rq2
 
 
-def rq2_visualization(df: pd.DataFrame, demographics: list[str],
+def rq2_visualization(df: pd.DataFrame,
+                      demographics: list[str],
                       supplements: list[str],
+                      file_prefix: str,
                       show_outliers: bool = False) -> None:
     """
     Visualize supplement intake distributions across demographic groups.
@@ -179,6 +186,7 @@ def rq2_visualization(df: pd.DataFrame, demographics: list[str],
     - demographics: a list of demographic characteristics.
     - supplements: a list of supplement intake variables.
     - year: the survey period used in the output filenames.
+    - file_prefix: a string representing the prefix of output png files.
     - show_outliers: a boolean, True to display outliers in the box plots.
 
     Saves:
@@ -191,24 +199,24 @@ def rq2_visualization(df: pd.DataFrame, demographics: list[str],
 
         # set up the figure and axes for each supplement
         fig, axs = plt.subplots(nrows=1, ncols=len(demographics),
-                                figsize=(30, 4))
+                                figsize=(30, 4), squeeze=False)
 
         for i, demo in enumerate(demographics):
 
-            sns.boxplot(data=df, x=demo, y=supp, ax=axs[i],
+            sns.boxplot(data=df, x=demo, y=supp, ax=axs[0, i],
                         hue=demo, palette="colorblind", legend=False,
                         width=0.5, showfliers=show_outliers)
 
-            sns.pointplot(data=df, x=demo, y=supp, ax=axs[i],
+            sns.pointplot(data=df, x=demo, y=supp, ax=axs[0, i],
                           color="black", marker="D", errorbar=("ci", 95),
                           linestyle="none", legend=False)
 
-            axs[i].set_title(f"Intake of {supp} by {demo}")
-            axs[i].set_ylabel(f"{supp}")
-            axs[i].set(xlabel=None)
+            axs[0, i].set_title(f"Intake of {supp} by {demo}")
+            axs[0, i].set_ylabel(f"{supp}")
+            axs[0, i].set(xlabel=None)
 
             # wrap the x-axis labels to avoid overlap
-            wrap_labels(axs[i], 15)
+            wrap_labels(axs[0, i], 15)
 
         # format supplement variable for file name
         supp_split = supp.lower().split()
@@ -216,14 +224,14 @@ def rq2_visualization(df: pd.DataFrame, demographics: list[str],
 
         plt.tight_layout()
         plt.savefig(
-            f"rq2_{supp_formated}"
+            f"{file_prefix}_{supp_formated}"
             f"_{'with_outliers' if show_outliers else 'without_outliers'}.png"
             )
         plt.close(fig)
 
 
-def rq3_analysis(survey_data: dict[str, pd.DataFrame], demo: str,
-                 supplements: list[str]) -> pd.DataFrame:
+def rq3_analysis(survey_data: dict[str, pd.DataFrame],
+                 demo: str, supplements: list[str]) -> pd.DataFrame:
     """
     Calculate supplement intake prevalence and mean intake
     across demographic groups for multiple survey periods.
@@ -325,8 +333,61 @@ def rq3_difference(df_rq3: pd.DataFrame,
     return pd.DataFrame(results)
 
 
+def rq3_sample_size(survey_data: dict[str, pd.DataFrame],
+                    demo: str, supplements: list[str]) -> pd.DataFrame:
+    """
+    Calculate sample sizes for supplement intake variables
+    across demographic groups and survey periods.
+
+    Args:
+    - survey_data: a ictionary mapping survey period labels to
+      their corresponding prepared DataFrames.
+    - demo: a demographic variable used to group respondents.
+    - supplements: a list of supplement intake variables to analyze.
+
+    Returns:
+    - A DataFrame containing the response counts for supplement
+      intake and each individual supplement by group and period.
+    """
+    result = []
+
+    for year, df in survey_data.items():
+
+        # calculate supplement prevalence
+        df_prevalence = rq1_analysis(df, [demo])
+
+        # calculate supplement response counts by demographic group
+        df_mean = df.groupby(demo)[supplements].count().reset_index()
+        df_mean = df_mean.rename(columns={
+            demo: "Group",
+            **{supp: f"Total Responses to {supp}" for supp in supplements}
+        })
+
+        # merge supplement intake and supplement response counts
+        df_result = pd.merge(
+            df_prevalence[["Group", "Total Responses"]],
+            df_mean,
+            on="Group",
+            how="outer"
+        )
+
+        # add year column to the result
+        df_result["Survey Year"] = year
+
+        # store the one survey result in the list
+        result.append(df_result)
+
+    # merge results from both survey periods
+    df_sample_size = pd.concat(result, ignore_index=True)
+    df_sample_size = df_sample_size.rename(columns={
+        "Total Responses": "Total Responses to Supplement Intake"
+        })
+
+    return df_sample_size
+
+
 def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
-                      supplements: list[str]) -> None:
+                      supplements: list[str], filename: str) -> None:
     """
     Visualize supplement intake prevalence and mean intake
     across demographic groups and survey periods.
@@ -335,6 +396,7 @@ def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
     - df_rq3: a DataFrame containing RQ3 analysis results.
     - demo: a demographic variable used to group respondents.
     - supplements: a list of supplement intake variables to visualize.
+    - filename: a string representing the name of the output png file.
 
     Saves:
     - png files containing grouped bar plots comparing the two
@@ -382,58 +444,5 @@ def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
         wrap_labels(axs[i + 1], 15)
 
     plt.tight_layout()
-    plt.savefig("rq3_survey_period_difference.png")
+    plt.savefig(filename)
     plt.close(fig)
-
-
-def rq3_sample_size(survey_data: dict[str, pd.DataFrame], demo: str,
-                    supplements: list[str]) -> pd.DataFrame:
-    """
-    Calculate sample sizes for supplement intake variables
-    across demographic groups and survey periods.
-
-    Args:
-    - survey_data: a ictionary mapping survey period labels to
-      their corresponding prepared DataFrames.
-    - demo: a demographic variable used to group respondents.
-    - supplements: a list of supplement intake variables to analyze.
-
-    Returns:
-    - A DataFrame containing the response counts for supplement
-      intake and each individual supplement by group and period.
-    """
-    result = []
-
-    for year, df in survey_data.items():
-
-        # calculate supplement prevalence
-        df_prevalence = rq1_analysis(df, [demo])
-
-        # calculate supplement response counts by demographic group
-        df_mean = df.groupby(demo)[supplements].count().reset_index()
-        df_mean = df_mean.rename(columns={
-            demo: "Group",
-            **{supp: f"# Responses to {supp}" for supp in supplements}
-        })
-
-        # merge supplement intake and supplement response counts
-        df_result = pd.merge(
-            df_prevalence[["Group", "Total Responses"]],
-            df_mean,
-            on="Group",
-            how="outer"
-        )
-
-        # add year column to the result
-        df_result["Survey Year"] = year
-
-        # store the one survey result in the list
-        result.append(df_result)
-
-    # merge results from both survey periods
-    df_sample_size = pd.concat(result, ignore_index=True)
-    df_sample_size = df_sample_size.rename(columns={
-        "Total Responses": "# Responses to Supplement Intake"
-        })
-
-    return df_sample_size
