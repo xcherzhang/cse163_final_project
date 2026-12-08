@@ -33,17 +33,18 @@ def main() -> None:
     df_rq1 = rq1_analysis(df_2023, cfg.DEMOGRAPHICS)
     df_rq1.to_csv("rq1_analysis_results.csv", index=False)
 
-    rq1_visualization(df_rq1, cfg.DEMOGRAPHICS)
+    rq1_visualization(df_rq1, cfg.DEMOGRAPHICS,
+                      "rq1_prevalence_by_demographics.png")
 
     # RQ2: descriptive statistics of supplement intake
     df_rq2 = rq2_analysis(df_2023, cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS)
     df_rq2.to_csv("rq2_analysis_results.csv", index=False)
 
     # generate box plots with outliers
-    rq2_visualization(df_2023, cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS,
+    rq2_visualization(df_2023, cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS, "rq2",
                       show_outliers=True)
     # generate box plots without outliers
-    rq2_visualization(df_2023, cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS,
+    rq2_visualization(df_2023, cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS, "rq2",
                       show_outliers=False)
 
     # RQ3: differences in supplement intake between survey periods
@@ -53,7 +54,8 @@ def main() -> None:
     df_diff = rq3_difference(df_rq3, cfg.SUPPLEMENTS)
     df_diff.to_csv("rq3_analysis_results.csv", index=False)
 
-    rq3_visualization(df_rq3, "Age", cfg.SUPPLEMENTS)
+    rq3_visualization(df_rq3, "Age", cfg.SUPPLEMENTS,
+                      "rq3_survey_period_difference.png")
 
     df_sample_size = rq3_sample_size(survey_data, "Age", cfg.SUPPLEMENTS)
     df_sample_size.to_csv("rq3_sample_size.csv", index=False)
