@@ -27,7 +27,64 @@ import pandas as pd
 from scipy.stats import chi2_contingency, mannwhitneyu, kruskal
 
 
-def rq1_chi_square_test(df_rq1: pd.DataFrame, demographics: list) -> None:
+# helper functions
+def chi_square_test(contingency_table: pd.DataFrame) -> dict:
+    """
+    Perform a chi-square test and summarize the results.
+
+    Args:
+    - contingency_table: a DataFrame containing binary responses
+
+    Returns:
+    - a dictionary containing test statistic, p-value, degrees of freedom,
+    and expected frequencies.
+    """
+    chi2, p, dof, expected = chi2_contingency(contingency_table)
+
+    return {
+        "Chi-Square Statistic": chi2,
+        "Degrees of Freedom": dof,
+        "P-Value": p,
+        "Min Expected Frequency": expected.min(),
+        "Expected Frequencies >= 5 (%)": ((expected >= 5).mean() * 100)
+        }
+
+
+def test_significance(df_result: pd.DataFrame, n_tests: int) -> pd.DataFrame:
+    """
+    Apply a Bonferroni correction (if n_tests > 1)
+    and identify significant results.
+
+    Args:
+    - df_result: a DataFrame with test statistics.
+    - n_tests: a integer number of tests performed together.
+
+    Returns:
+    - a DataFrame appending test significance result to
+      df_result input.
+    """
+    if not df_result.empty and n_tests > 0:
+        adjusted_alpha = 0.05 / n_tests
+        df_result["Adjusted Alpha"] = adjusted_alpha
+        df_result["Significance"] = (df_result["P-Value"] < adjusted_alpha)
+
+    return df_result
+
+
+def save_results(df_result: pd.DataFrame, filename: str) -> None:
+    """
+    Save statistical test results to a CSV file.
+
+    Args:
+    - df_result: a DataFrame with test statistics.
+    - filename: a string used to name the output csv file.
+    """
+    df_result.to_csv(filename, index=False)
+
+
+# rq1-3 statistical testing
+def rq1_chi_square_test(df_rq1: pd.DataFrame,
+                        demographics: list) -> pd.DataFrame:
     """
     Perform chi-square tests to examine the association between
     demographic characteristics and supplement intake prevalence.
@@ -39,54 +96,35 @@ def rq1_chi_square_test(df_rq1: pd.DataFrame, demographics: list) -> None:
       "No Responses".
     - demographics: a list of demographic characteristics to test.
 
-    Saves:
-    - rq1_stats_results.csv: a csv file including Chi-square statistics,
-      p-values, expected frequencies, and significance results.
+    Returns:
+    - a DataFrame including Chi-square statistics, p-values,
+      expected frequencies, and significance results.
     """
 
     result = []
 
-    # filter selected demographics
     for demo in demographics:
         mask = df_rq1["Demographics"] == demo
         subset = df_rq1[mask].copy()
 
-        # construct contingency table
         contingency_table = subset.set_index("Group")[
             ["Yes Responses", "No Responses"]
             ]
 
-        # perform chi-square test
-        chi2, p, dof, expected = chi2_contingency(contingency_table)
-
-        # check expected frequencies
-        min_expected = expected.min()
-        cells_ge_5 = (expected >= 5).mean() * 100
-
+        test_result = chi_square_test(contingency_table)
         result.append({
             "Demographics": demo,
-            "Chi-Square Statistic": chi2,
-            "Degrees of Freedom": dof,
-            "P-Value": p,
-            "Min Expected Frequency": min_expected,
-            "Expected Frequencies >= 5 (%)": cells_ge_5
+            **test_result
         })
 
     df_result = pd.DataFrame(result)
+    df_result = test_significance(df_result, n_tests=len(demographics))
 
-    # bonferroni correction
-    if not df_result.empty:
-        df_result["Adjusted Alpha"] = 0.05 / len(demographics)
-        df_result["Significance"] = (
-            df_result["P-Value"] < df_result["Adjusted Alpha"]
-        )
-
-    # save the result to a csv file
-    df_result.to_csv("rq1_stats_results.csv", index=False)
+    return df_result
 
 
 def rq2_nonparametric_tests(df: pd.DataFrame, demographics: list,
-                            supplements: list) -> None:
+                            supplements: list) -> pd.DataFrame:
     """
     Compare supplement intake across demographic groups using
     nonparametric statistical tests.
@@ -104,18 +142,17 @@ def rq2_nonparametric_tests(df: pd.DataFrame, demographics: list,
     - demographics: a list of demographic characteristics to test.
     - supplements: a list of supplement intake variables to analyze.
 
-    Saves:
-    - rq2_stats_results.csv: test statistics, p-values, sample sizes,
+    Returns:
+    - a DataFrame containing test statistics, p-values, sample sizes,
       and significance.
     """
     result = []
 
-    # examine one supplement and one demographic characteristic at a time
     for supp in supplements:
         for demo in demographics:
 
             # select relevant demo and supp columns,
-            # remove missing values as analysis
+            # remove missing values as in analysis
             subset = df[[demo, supp]].dropna()
 
             # extract nutrient intake values for each demographic group
@@ -124,7 +161,7 @@ def rq2_nonparametric_tests(df: pd.DataFrame, demographics: list,
                 for _, group in subset.groupby(demo)
             ]
 
-            # select the appopriate statstical test
+            # select the appropriate statistical test
             if len(groups) == 2:
                 stat, p = mannwhitneyu(groups[0], groups[1],
                                        alternative="two-sided")
@@ -148,22 +185,50 @@ def rq2_nonparametric_tests(df: pd.DataFrame, demographics: list,
             })
 
     df_result = pd.DataFrame(result)
+    df_result = test_significance(df_result, n_tests=len(df_result))
 
-    # bonferroni correction
-    if not df_result.empty:
-        df_result["Adjusted Alpha"] = (
-            0.05 / (len(demographics) * len(supplements))
-        )
-        df_result["Significance"] = (
-            df_result["P-Value"] < df_result["Adjusted Alpha"]
-        )
-
-    # save the result to a csv file
-    df_result.to_csv("rq2_stats_results.csv", index=False)
+    return df_result
 
 
-def rq3_nonparametric_tests(df_2023: pd.DataFrame, df_2020: pd.DataFrame,
-                            column: str, supplements: list[str]) -> None:
+def rq3_chi_square_test(df_2023: pd.DataFrame,
+                        df_2020: pd.DataFrame) -> pd.DataFrame:
+    """
+    Compare overall supplement use prevalence between the
+    2017-2020 and 2021-2023 survey periods using a chi-square
+    test of independence.
+
+    Args:
+    - df_2023: a DataFrame containing 2021-2023 survey data.
+    - df_2020: a DataFrame containing 2017-2020 survey data.
+
+    Returns:
+    - A DataFrame containing chi-square test results.
+    """
+    prevalence_2023 = rq1_analysis(df_2023, ["Age"])
+    prevalence_2020 = rq1_analysis(df_2020, ["Age"])
+
+    contingency_table = pd.DataFrame({
+        "Yes Responses": [
+            (prevalence_2023["Yes Responses"].sum()),
+            (prevalence_2020["Yes Responses"].sum())
+        ],
+        "No Responses": [
+            (prevalence_2023["No Responses"].sum()),
+            (prevalence_2020["No Responses"].sum())
+        ]
+    }, index=["2021-2023", "2017-2020"])
+
+    test_result = chi_square_test(contingency_table)
+    df_result = pd.DataFrame([test_result])
+    df_result = test_significance(df_result, n_tests=len(df_result))
+
+    return df_result
+
+
+def rq3_nonparametric_tests(df_2023: pd.DataFrame,
+                            df_2020: pd.DataFrame,
+                            column: str,
+                            supplements: list[str]) -> pd.DataFrame:
     """
     Compare supplement intake between two survey periods within
     each demographic group using Mann-Whitney U tests.
@@ -180,14 +245,13 @@ def rq3_nonparametric_tests(df_2023: pd.DataFrame, df_2020: pd.DataFrame,
       the comparisons.
     - supplements: a list of supplement intake variables to analyze.
 
-    Saves:
-    - rq3_stats_results.csv: Mann-Whitney U statistics, p-values,
+    Returns:
+    - a DataFrame containing Mann-Whitney U statistics, p-values,
       sample sizes, descriptive means, and significance results.
     """
     result = []
-    groups = df_2023[column].dropna().unique()
+    groups = pd.concat([df_2023[column], df_2020[column]]).dropna().unique()
 
-    # examine one supplement at a time
     for supp in supplements:
         for group in groups:
             subset_2023 = df_2023.loc[df_2023[column] == group, supp].dropna()
@@ -215,18 +279,9 @@ def rq3_nonparametric_tests(df_2023: pd.DataFrame, df_2020: pd.DataFrame,
                 })
 
     df_result = pd.DataFrame(result)
+    df_result = test_significance(df_result, n_tests=len(df_result))
 
-    # bonferroni correction
-    if not df_result.empty:
-        df_result["Adjusted Alpha"] = (
-            0.05 / (len(groups) * len(supplements))
-        )
-        df_result["Significance"] = (
-            df_result["P-Value"] < df_result["Adjusted Alpha"]
-        )
-
-    # save the result to a csv file
-    df_result.to_csv("rq3_stats_results.csv", index=False)
+    return df_result
 
 
 def main() -> None:
@@ -241,13 +296,20 @@ def main() -> None:
 
     # conduct rq1 chi-square tests
     df_rq1 = rq1_analysis(df_2023, cfg.DEMOGRAPHICS)
-    rq1_chi_square_test(df_rq1, cfg.DEMOGRAPHICS)
+    rq1_stats = rq1_chi_square_test(df_rq1, cfg.DEMOGRAPHICS)
+    save_results(rq1_stats, "rq1_stats_results.csv")
 
     # conduct rq2 nonparametric tests
-    rq2_nonparametric_tests(df_2023, cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS)
+    rq2_stats = rq2_nonparametric_tests(df_2023,
+                                        cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS)
+    save_results(rq2_stats, "rq2_stats_results.csv")
 
     # conduct rq3 nonparametric tests
-    rq3_nonparametric_tests(df_2023, df_2020, "Age", cfg.SUPPLEMENTS)
+    rq3_stats1 = rq3_chi_square_test(df_2023, df_2020)
+    save_results(rq3_stats1, "rq3_stats_results1.csv")
+    rq3_stats2 = rq3_nonparametric_tests(df_2023, df_2020,
+                                         "Age", cfg.SUPPLEMENTS)
+    save_results(rq3_stats2, "rq3_stats_results2.csv")
 
 
 if __name__ == "__main__":
