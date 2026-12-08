@@ -3,26 +3,26 @@ Cher Zhang
 CSE 163 AA
 Final Project Part 3 - Report & Code
 
-Configuration file for the final project part 3. It defines global variables
-for data files, columns of interest, column mappings, value mappings,
-and age categorization settings used in data processing and analysis.
+This module defines configuration variables for the final project,
+including data file paths, demographic and supplement variables,
+column mappings, value mappings, and age categorization settings.
 """
 
 import numpy as np
 
 # global data files
-DEMO2023 = "DEMO_L.xpt"
-SUPL2023 = "DSQTOT_L.xpt"
-DEMO2020 = "P_DEMO.xpt"
-SUPL2020 = "P_DSQTOT.xpt"
+DEMO_2021_2023 = "DEMO_L.xpt"
+SUPL_2021_2023 = "DSQTOT_L.xpt"
+DEMO_2017_2020 = "P_DEMO.xpt"
+SUPL_2017_2020 = "P_DSQTOT.xpt"
 
-# demographic and supplement and supplement intake columns of interest
-demographics = ["Age", "Gender", "Race or Ethnicity", "Education Level"]
-supplements = ["Vitamin C (mg)", "Vitamin D (mcg)",
+# demographic and supplement intake variables of interest
+DEMOGRAPHICS = ["Age", "Gender", "Race or Ethnicity", "Education Level"]
+SUPPLEMENTS = ["Vitamin C (mg)", "Vitamin D (mcg)",
                "Calcium (mg)", "Magnesium (mg)"]
 
 # define column mappings for renaming
-column_mapping = {
+COLUMN_MAPPING = {
     "RIDAGEYR": "Age (Not Categorized)",
     "RIAGENDR": "Gender",
     "RIDRETH3": "Race or Ethnicity",
@@ -35,7 +35,7 @@ column_mapping = {
 }
 
 # define value mappings for replacing coded values with descriptive labels
-value_mapping = {
+VALUE_MAPPING = {
     "Gender": {1: "Male", 2: "Female"},
     "Race or Ethnicity": {
         1: "Mexican American",
@@ -63,12 +63,12 @@ value_mapping = {
 }
 
 # define age bins and labels for categorization
-age_bins = [-1, 1, 10, 20, 25, 60, float('inf')]
-age_labels = [
-    'Infants (< 1 year)',
-    'Children (1-9 years)',
-    'Adolescents (10-19 years)',
-    'Young Adults (20-24 years)',
-    'Adults (25-59 years)',
-    'Older Adults (60+ years)'
+AGE_BINS = [0, 1, 10, 20, 25, 60, float('inf')]
+AGE_LABELS = [
+    "Infants (< 1 year)",
+    "Children (1-9 years)",
+    "Adolescents (10-19 years)",
+    "Young Adults (20-24 years)",
+    "Adults (25-59 years)",
+    "Older Adults (60+ years)"
 ]
