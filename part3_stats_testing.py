@@ -329,8 +329,8 @@ def main() -> None:
                                         cfg.SUPPLEMENTS)
 
     # save statistical testing results into csv files
-    rq1_stats.to_csv("rq1_results.csv", index=False)
-    rq2_stats.to_csv("rq2_results.csv", index=False)
+    rq1_stats.to_csv("rq1_chi_square_results.csv", index=False)
+    rq2_stats.to_csv("rq2_nonparametric_results.csv", index=False)
     rq3_stats1.to_csv("rq3_chi_square_results.csv", index=False)
     rq3_stats2.to_csv("rq3_nonparametric_results.csv", index=False)
 
