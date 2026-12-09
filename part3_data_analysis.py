@@ -19,7 +19,7 @@ import seaborn as sns
 sns.set_theme(style="whitegrid")
 
 
-def wrap_labels(ax: plt.Axes, width: int) -> None:
+def _wrap_labels(ax: plt.Axes, width: int) -> None:
     """
     Wrap the x-axis labels of a given axis to a specified width,
     starting a new line before (parenthesis).
@@ -115,7 +115,7 @@ def rq1_visualization(df_rq1: pd.DataFrame,
             axs[0, i].bar_label(container, fmt="%.1f", padding=3)
 
         # wrap the x-axis labels to avoid overlap
-        wrap_labels(axs[0, i], 15)
+        _wrap_labels(axs[0, i], 15)
 
     # adjust the layout to prevent overlap
     plt.tight_layout()
@@ -216,7 +216,7 @@ def rq2_visualization(df: pd.DataFrame,
             axs[0, i].set(xlabel=None)
 
             # wrap the x-axis labels to avoid overlap
-            wrap_labels(axs[0, i], 15)
+            _wrap_labels(axs[0, i], 15)
 
         # format supplement variable for file name
         supp_split = supp.lower().split()
@@ -422,7 +422,7 @@ def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
         axs[0].bar_label(container, fmt="%.1f", padding=3)
 
     # wrap the x-axis labels to avoid overlap
-    wrap_labels(axs[0], 15)
+    _wrap_labels(axs[0], 15)
 
     for i, supp in enumerate(supplements):
 
@@ -441,7 +441,7 @@ def rq3_visualization(df_rq3: pd.DataFrame, demo: str,
             axs[i + 1].bar_label(container, fmt="%.1f", padding=3)
 
         # wrap the x-axis labels to avoid overlap
-        wrap_labels(axs[i + 1], 15)
+        _wrap_labels(axs[i + 1], 15)
 
     plt.tight_layout()
     plt.savefig(filename)
