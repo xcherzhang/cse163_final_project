@@ -4,10 +4,10 @@ CSE 163 AA
 Final Project Part 3 - Report & Code
 
 This module contains tests for the data processing, data analysis,
-and visualization functions implemented in Part 3. It uses sample
-NHANES survey data to verify data transformations, descriptive
-statistics, comparisons across survey periods, sample sizes, and
-visualization outputs.
+and visualization functions implemented in part3_data_processing.py
+and part3_data_analysis.py. It uses sample NHANES survey data to
+verify data transformations, descriptive statistics, comparisons
+across survey periods, sample sizes, and visualization outputs.
 """
 
 import os
