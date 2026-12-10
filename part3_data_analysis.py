@@ -211,7 +211,7 @@ def rq2_visualization(df: pd.DataFrame,
                           color="black", marker="D", errorbar=("ci", 95),
                           linestyle="none", legend=False)
 
-            axs[0, i].set_title(f"Intake of {supp} by {demo}")
+            axs[0, i].set_title(f"Supplement-Derived {supp} Intake by {demo}")
             axs[0, i].set_ylabel(f"{supp}")
             axs[0, i].set(xlabel=None)
 
