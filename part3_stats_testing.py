@@ -49,7 +49,7 @@ def _chi_square_test(contingency_table: pd.DataFrame) -> dict | None:
 
     chi2, p, dof, expected = chi2_contingency(contingency_table)
 
-    return {"Chi-Square Statistic": chi2,
+    return {"Test Statistic": chi2,
             "Degrees of Freedom": dof,
             "P-Value": p,
             "Min Expected Frequency": expected.min(),
@@ -76,7 +76,7 @@ def _bonferroni_correction(df_result: pd.DataFrame,
     return df_result
 
 
-# rq1-3 statistical testing
+# rq1-3 statistical testing functions
 def rq1_chi_square_test(df_rq1: pd.DataFrame,
                         demographics: list[str]) -> pd.DataFrame:
     """
@@ -185,7 +185,7 @@ def rq2_nonparametric_tests(df: pd.DataFrame,
                 "Supplement": supp,
                 "Demographic": demo,
                 "Statistical Test": test_name,
-                "Statistic": stat,
+                "Test Statistic": stat,
                 "P-Value": p,
                 "N Groups": len(groups)
             })
@@ -224,14 +224,14 @@ def rq3_chi_square_test(df_2023: pd.DataFrame,
 
         contingency_table = pd.DataFrame({
             "Yes Responses": [
-                (subset_2023 == 1).sum(),
-                (subset_2020 == 1).sum()
+                (subset_2020 == 1).sum(),
+                (subset_2023 == 1).sum()   
             ],
             "No Responses": [
-                (subset_2023 == 0).sum(),
-                (subset_2020 == 0).sum()
+                (subset_2020 == 0).sum(),
+                (subset_2023 == 0).sum()
             ]
-        }, index=["2021-2023", "2017-2020"])
+        }, index=["2017-2020", "2021-2023"])
 
         test_result = _chi_square_test(contingency_table)
 
@@ -275,11 +275,11 @@ def rq3_nonparametric_test(df_2023: pd.DataFrame,
 
     for supp in supplements:
         for group in groups:
-            subset_2023 = df_2023.loc[df_2023[column] == group, supp].dropna()
             subset_2020 = df_2020.loc[df_2020[column] == group, supp].dropna()
+            subset_2023 = df_2023.loc[df_2023[column] == group, supp].dropna()
 
             # check if both survey periods have observations
-            if len(subset_2023) == 0 or len(subset_2020) == 0:
+            if len(subset_2020) == 0 or len(subset_2023) == 0:
                 continue
 
             # statistical testing
@@ -295,7 +295,7 @@ def rq3_nonparametric_test(df_2023: pd.DataFrame,
                 "2017-2020 Mean": subset_2020.mean(),
                 "2021-2023 Mean": subset_2023.mean(),
                 "Mean Difference": subset_2023.mean() - subset_2020.mean(),
-                "Statistic": stat,
+                "Test Statistic": stat,
                 "P-Value": p
                 })
 
