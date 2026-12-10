@@ -23,8 +23,8 @@ from part3_data_analysis import (
     rq3_sample_size, rq3_visualization
 )
 from part3_data_processing import (
-    filter_data, replace_column_names,
-    replace_column_values, categorize_age
+    _filter_data, _replace_column_names,
+    _replace_column_values, _categorize_age
 )
 from part3_test_data import TEST, SURVEY_DATA
 
@@ -36,19 +36,19 @@ def test_data_processing() -> None:
     and age categorization.
     """
     # test filter_data
-    result = filter_data(TEST, list(cfg.COLUMN_MAPPING.keys()))
+    result = _filter_data(TEST, list(cfg.COLUMN_MAPPING.keys()))
 
     assert len(result.columns) == 9
 
     # test replace_column_names
-    result = replace_column_names(result, cfg.COLUMN_MAPPING)
+    result = _replace_column_names(result, cfg.COLUMN_MAPPING)
 
     assert "Age (Not Categorized)" in result.columns
     assert "RIDAGEYR" not in result.columns
 
     # test replace_column_values & handling NaN values
     for column, mapping in cfg.VALUE_MAPPING.items():
-        result = replace_column_values(result, column, mapping)
+        result = _replace_column_values(result, column, mapping)
 
     assert pd.isna(result.loc[5, "Education Level"])
     assert pd.isna(result.loc[6, "Education Level"])
@@ -56,7 +56,7 @@ def test_data_processing() -> None:
     assert pd.isna(result.loc[5, "Supplement Intake"])
 
     # test categorize_age and missing ages
-    result = categorize_age(result, cfg.AGE_BINS, cfg.AGE_LABELS)
+    result = _categorize_age(result, cfg.AGE_BINS, cfg.AGE_LABELS)
 
     assert result.loc[0, "Age"] == "Infants (< 1 year)"
     assert result.loc[1, "Age"] == "Children (1-9 years)"
