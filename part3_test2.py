@@ -111,10 +111,8 @@ def test_rq2_nonparametric_tests() -> None:
 
     assert result["Supplement"].eq("Vitamin D (mg)").all()
     assert result["Demographic"].tolist() == ["Gender", "Race or Ethnicity"]
-    assert result["Statistical Test"].tolist() == [
-        "Mann-Whitney U Test",
-        "Kruskal-Wallis Test"
-    ]
+    assert result["Statistical Test"].tolist() == ["Mann-Whitney U Test",
+                                                   "Kruskal-Wallis Test"]
 
     assert np.isclose(result.loc[0, "Statistic"], 9.0)
     assert np.isclose(result.loc[0, "P-Value"], 0.1)
