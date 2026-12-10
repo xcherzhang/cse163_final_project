@@ -48,8 +48,8 @@ def main() -> None:
                       show_outliers=False)
 
     # RQ3: differences in supplement intake between survey periods
-    survey_data = {"2021-2023": df_2023,
-                   "2017-2020": df_2020}
+    survey_data = {"2017-2020": df_2020,
+                   "2021-2023": df_2023}
     df_rq3 = rq3_analysis(survey_data, "Age", cfg.SUPPLEMENTS)
     df_diff = rq3_difference(df_rq3, cfg.SUPPLEMENTS)
     df_diff.to_csv("rq3_analysis_results.csv", index=False)
