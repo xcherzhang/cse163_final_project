@@ -10,14 +10,12 @@ implemented in part3_statistical_analysis.py.
 import pandas as pd
 import numpy as np
 
-from part3_stats_testing import (
-    _chi_square_test,
-    _bonferroni_correction,
-    rq1_chi_square_test,
-    rq2_nonparametric_tests,
-    rq3_chi_square_test,
-    rq3_nonparametric_test
-)
+from part3_stats_testing import (_chi_square_test,
+                                 _bonferroni_correction,
+                                 rq1_chi_square_test,
+                                 rq2_nonparametric_tests,
+                                 rq3_chi_square_test,
+                                 rq3_nonparametric_test)
 
 
 # test helper functions
