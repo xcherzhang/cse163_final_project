@@ -11,7 +11,6 @@ and box plots, with options to include or exclude outliers.
 """
 
 import textwrap
-
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
@@ -374,7 +373,7 @@ def rq3_sample_size(survey_data: dict[str, pd.DataFrame],
         # add year column to the result
         df_result["Survey Year"] = year
 
-        # store the one survey result in the list
+        # store the survey result in the list
         result.append(df_result)
 
     # merge results from both survey periods
