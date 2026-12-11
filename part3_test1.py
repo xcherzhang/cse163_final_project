@@ -16,16 +16,12 @@ import numpy as np
 import pandas as pd
 
 import part3_configuration as cfg
-from part3_data_analysis import (
-    rq1_analysis, rq1_visualization,
-    rq2_analysis, rq2_visualization,
-    rq3_analysis, rq3_difference,
-    rq3_sample_size, rq3_visualization
-)
-from part3_data_processing import (
-    _filter_data, _replace_column_names,
-    _replace_column_values, _categorize_age
-)
+from part3_data_analysis import (rq1_analysis, rq1_visualization,
+                                 rq2_analysis, rq2_visualization,
+                                 rq3_analysis, rq3_difference,
+                                 rq3_sample_size, rq3_visualization)
+from part3_data_processing import (_filter_data, _replace_column_names,
+                                   _replace_column_values, _categorize_age)
 from part3_test_data import TEST, SURVEY_DATA
 
 
@@ -228,18 +224,14 @@ def main() -> None:
     Run all tests for part 3 data processing, analysis, and visualization.
     """
     test_data_processing()
-
     test_rq1_analysis()
     test_rq1_visualization()
-
     test_rq2_analysis()
     test_rq2_visualization()
-
     test_rq3_analysis()
     test_rq3_difference()
     test_rq3_sample_size()
     test_rq3_visualization()
-
     print("All tests passed!")
 
 
