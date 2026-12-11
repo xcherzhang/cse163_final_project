@@ -17,11 +17,15 @@ Software requirements:
     - Seaborn
     - SciPy
 
-Install required libraries using `python -m pip install pandas numpy matplotlib seaborn scipy`
+In the terminal, install the required libraries using:
+```
+python -m pip install pandas numpy matplotlib seaborn scipy
+```
 
 ### Project Files
+
 | File | Description |
-| --- | --- | --- |
+| :--- | :--- |
 | `part3_configuration.py` | Defines dataset filenames, variable mappings, and demographic categories.
 | `part3_data_processing.py` | Loads, merges, filters, and prepares NHANES datasets for data analysis. |
 | `part3_main.py` | Coordinates the main data processing, analysis, and visualization workflow. |
@@ -36,8 +40,9 @@ The NHANES datasets required for the analysis are included in this repository:
 2. `DSQTOT_L.xpt`
 3. `P_DEMO.xpt`
 4. `P_DSQTOT.xpt`
+
 No additional dataset downloads are required.
-*Ensure that the file paths in `part3_configuration.py` correspond to the locations of these files in the repository.
+Ensure that the file paths in `part3_configuration.py` correspond to the locations of these files in the repository.
 
 ### Instructions to Run the Project
 1. Clone or download the project repository.
@@ -45,10 +50,14 @@ No additional dataset downloads are required.
 3. Ensure that the dataset paths in part3_configuration.py match their actual locations.
 4. Open a terminal and navigate to the project directory.
 5. Run the main program for data analysis:
-    `python part3_main.py`
-6. Run the statistical testing module:
-    `python part3_stats_testing.py`
-7. To verify the functionality of the project, execute the following test files by:
+    ```
+    python part3_main.py
+    ```
+7. Run the statistical testing module:
+    ```
+    python part3_stats_testing.py
+    ```
+9. To verify the functionality of the project, execute the following test files by:
     ```
     python part3_test1.py
     python part3_test2.py
