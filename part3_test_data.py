@@ -3,6 +3,7 @@ Cher Zhang
 CSE 163 AA
 Final Project Part 3 - Report & Code
 
+This module contains sample NHANES datasets and variables for test modules.
 """
 
 import numpy as np
@@ -20,7 +21,7 @@ TEST = pd.DataFrame({
     "DSQTVD": [10, 0, 5, 0, 20, 15, np.nan, 0, 30, 10],
     "DSQTCALC": [500, 0, 250, 0, 1000, 750, 500, np.nan, 1500, 500],
     "DSQTMAGN": [100, 0, 50, 0, 200, 150, 100, 0, np.nan, 100],
-    "RANDOM_COLUMN": range(0,10)
+    "RANDOM_COLUMN": range(0, 10)
     })
 
 TEST_2023 = pd.DataFrame({
