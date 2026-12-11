@@ -3,7 +3,7 @@ Cher Zhang
 CSE 163 AA
 Final Project Part 3 - Report & Code
 
-This module defines configuration variables for the final project,
+This module defines variables of interests for the final project,
 including data file paths, demographic and supplement variables,
 column mappings, value mappings, and age categorization settings.
 """
