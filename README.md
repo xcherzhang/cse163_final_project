@@ -48,8 +48,7 @@ The NHANES datasets required for the analysis are included in this repository:
 | `P_DEMO.xpt` | NHANES 2017-2020 Demographic Variables and Sample Weights |
 | `P_DSQTOT.xpt` | NHANES 2017-2020 Dietary Supplement Use 30-Day - Total Dietary Supplements |
 
-> No additional dataset downloads are required.
-> Ensure that the file paths in `part3_configuration.py` correspond to the locations of these files in the repository.
+> No additional dataset downloads are required. Ensure that the file paths in `part3_configuration.py` correspond to the locations of these files in the repository.
 
 ### Instructions to Run the Project
 1. Clone or download the project repository.
@@ -75,12 +74,12 @@ The NHANES datasets required for the analysis are included in this repository:
 Running `part3_main.py` generates:
 - **4 csv files** containing data analysis results for RQ1-3.
 - **10 png files** with data visualization results for RQ1-3.
-> csv and png filenames use prefixes corresponding to the research question they address. For example, `rq1_analysis_results.csv` contains the analysis results for RQ1.
+    > csv and png filenames use prefixes corresponding to the research question they address. For example, `rq1_analysis_results.csv` contains the analysis results for RQ1.
 
 Running `part3_stats_testing.py` generates:
 - **4 csv files** containing test statistic results for RQ1-3.
-> Similarly, csv filenames use prefixes corresponding to the research question they address. For example, `rq1_chi_square_results.csv` contains the test statistics examing the significance of observation in RQ1.
+    > Similarly, csv filenames use prefixes corresponding to the research question they address. For example, `rq1_chi_square_results.csv` contains the test statistics examing the significance of observation in RQ1.
 
 Running `part3_test1.py` generates:
 - **3 png files** with data visualization results for testing sample datasets.
-> Same as above, test visualization filenames use prefixes corresponding to the research question and function being tested. For example, `rq1_test.png` is generated to verify that the RQ1 visualization function produces the expected plot.
+    > Same as above, test visualization filenames use prefixes corresponding to the research question and function being tested. For example, `rq1_test.png` is generated to verify that the RQ1 visualization function produces the expected plot.
