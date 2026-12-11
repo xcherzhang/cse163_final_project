@@ -29,8 +29,8 @@ python -m pip install pandas numpy matplotlib seaborn scipy
 | :--- | :--- |
 | `part3_configuration.py` | Defines dataset filenames, variable mappings, and demographic categories. |
 | `part3_data_processing.py` | Loads, merges, filters, and prepares NHANES datasets for data analysis. |
-| `part3_main.py` | Coordinates the main data processing, analysis, and visualization workflow. |
 | `part3_data_analysis.py` | Calculates supplement-use prevalence and nutrient-intake statistics and generates visualizations for each research question. |
+| `part3_main.py` | Coordinates the main data processing, analysis, and visualization workflow. |
 | `part3_stats_testing.py` | Performs statistical tests and applies Bonferroni correction. |
 | `part3_test_data.py` | Defines sample datasets for the test module. |
 | `part3_test1.py` | Tests data processing functions using sample datasets and assertions. |
