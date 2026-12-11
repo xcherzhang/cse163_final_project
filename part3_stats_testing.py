@@ -214,6 +214,7 @@ def rq3_chi_square_test(df_2023: pd.DataFrame,
     - A DataFrame containing chi-square test results.
     """
     result = []
+
     groups = pd.concat([df_2023[column], df_2020[column]]).dropna().unique()
 
     for group in groups:
@@ -225,7 +226,7 @@ def rq3_chi_square_test(df_2023: pd.DataFrame,
         contingency_table = pd.DataFrame({
             "Yes Responses": [
                 (subset_2020 == 1).sum(),
-                (subset_2023 == 1).sum()   
+                (subset_2023 == 1).sum()
             ],
             "No Responses": [
                 (subset_2020 == 0).sum(),
@@ -271,6 +272,7 @@ def rq3_nonparametric_test(df_2023: pd.DataFrame,
       sample sizes, descriptive means, and significance results.
     """
     result = []
+
     groups = pd.concat([df_2023[column], df_2020[column]]).dropna().unique()
 
     for supp in supplements:
@@ -315,15 +317,15 @@ def main() -> None:
     df_2023 = prepare_data(cfg.DEMO_2021_2023, cfg.SUPL_2021_2023)
     df_2020 = prepare_data(cfg.DEMO_2017_2020, cfg.SUPL_2017_2020)
 
-    # conduct rq1 chi-square tests
+    # conduct RQ1 chi-square tests
     df_rq1 = rq1_analysis(df_2023, cfg.DEMOGRAPHICS)
     rq1_stats = rq1_chi_square_test(df_rq1, cfg.DEMOGRAPHICS)
 
-    # conduct rq2 nonparametric tests
+    # conduct RQ2 nonparametric tests
     rq2_stats = rq2_nonparametric_tests(df_2023,
                                         cfg.DEMOGRAPHICS, cfg.SUPPLEMENTS)
 
-    # conduct rq3 chi square & nonparametric tests
+    # conduct RQ3 chi square & nonparametric tests
     rq3_stats1 = rq3_chi_square_test(df_2023, df_2020, "Age")
     rq3_stats2 = rq3_nonparametric_test(df_2023, df_2020, "Age",
                                         cfg.SUPPLEMENTS)
