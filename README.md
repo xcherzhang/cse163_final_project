@@ -38,7 +38,7 @@ python -m pip install pandas numpy matplotlib seaborn scipy
 The NHANES datasets required for the analysis are included in this repository:
 
 | File | Dataset |
-| --- | --- |
+| :--- | :--- |
 |`DEMO_L.xpt` | NHANES 2021-2023 Demographic Variables and Sample Weights |
 | `DSQTOT_L.xpt` | NHANES 2021-2023 Dietary Supplement Use 30-Day - Total Dietary Supplements |
 | `P_DEMO.xpt` | NHANES 2017-2020 Demographic Variables and Sample Weights |
@@ -65,6 +65,7 @@ Ensure that the file paths in `part3_configuration.py` correspond to the locatio
     python part3_test1.py
     python part3_test2.py
     ```
-> The test modules use sample datasets and assertions to verify data processing, statistical calculations, and analysis results. They also check whether visualization files are generated successfully.
+    > The test modules use sample datasets and assertions to verify data processing, statistical calculations, and analysis results. They also check whether visualization files are generated successfully.
 
 ### Expected Output Files
+
