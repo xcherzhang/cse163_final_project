@@ -77,9 +77,9 @@ Running `part3_main.py` generates:
     > csv and png filenames use prefixes corresponding to the research question they address. For example, `rq1_analysis_results.csv` contains the analysis results for RQ1.
 
 Running `part3_stats_testing.py` generates:
-- **4 csv files** containing test statistic results for RQ1-3.
+- **4 csv files** containing statistic results for RQ1-3.
     > Similarly, csv filenames use prefixes corresponding to the research question they address. For example, `rq1_chi_square_results.csv` contains the test statistics examing the significance of observation in RQ1.
 
 Running `part3_test1.py` generates:
-- **3 png files** with data visualization results for testing sample datasets.
+- **3 png files** with data visualization results for test sample datasets.
     > Same as above, test visualization filenames use prefixes corresponding to the research question and function being tested. For example, `rq1_test.png` is generated to verify that the RQ1 visualization function produces the expected plot.
