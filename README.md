@@ -36,10 +36,13 @@ python -m pip install pandas numpy matplotlib seaborn scipy
 
 ### Data Preparation
 The NHANES datasets required for the analysis are included in this repository:
-1. `DEMO_L.xpt`
-2. `DSQTOT_L.xpt`
-3. `P_DEMO.xpt`
-4. `P_DSQTOT.xpt`
+
+| File | Dataset |
+| --- | --- |
+|`DEMO_L.xpt` | NHANES 2021-2023 Demographic Variables and Sample Weights |
+| `DSQTOT_L.xpt` | NHANES 2021-2023 Dietary Supplement Use 30-Day - Total Dietary Supplements |
+| `P_DEMO.xpt` | NHANES 2017-2020 Demographic Variables and Sample Weights |
+| `P_DSQTOT.xpt` | NHANES 2017-2020 Dietary Supplement Use 30-Day - Total Dietary Supplements |
 
 No additional dataset downloads are required.
 Ensure that the file paths in `part3_configuration.py` correspond to the locations of these files in the repository.
