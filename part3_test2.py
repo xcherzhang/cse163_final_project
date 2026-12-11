@@ -3,8 +3,8 @@ Cher Zhang
 CSE 163 AA
 Final Project Part 3 - Report & Code
 
-This module tests the statistical hypothesis testing functions
-implemented in part3_statistical_analysis.py.
+This module tests the statistical hypothesis testing functions implemented
+in part3_statistical_analysis.py.
 """
 
 import pandas as pd
