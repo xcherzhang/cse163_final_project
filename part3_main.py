@@ -4,8 +4,8 @@ CSE 163 AA
 Final Project Part 3 - Report & Code
 
 This is the main execution script for the final project.
-It coordinates data preparation, statistical analysis, and
-visualization for the three research questions using functions
+It coordinates data preparation, data analysis, and visualization
+for the three research questions (RQ1-3) using functions
 from the data processing and data analysis modules.
 
 The script generates CSV files and visualizations summarizing
