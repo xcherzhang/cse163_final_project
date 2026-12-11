@@ -28,14 +28,14 @@ def test_chi_square_test() -> None:
                               "No Responses": [10, 10]})
     normal = _chi_square_test(df_normal)
 
-    expected_columns = {"Chi-Square Statistic",
+    expected_columns = {"Test Statistic",
                         "Degrees of Freedom",
                         "P-Value",
                         "Min Expected Frequency",
                         "Expected Frequencies >= 5 (%)"}
 
     assert set(normal.keys()) == expected_columns
-    assert np.isclose(normal["Chi-Square Statistic"], 0.0)
+    assert np.isclose(normal["Test Statistic"], 0.0)
     assert np.isclose(normal["Degrees of Freedom"], 1)
     assert np.isclose(normal["P-Value"], 1.0)
     assert np.isclose(normal["Min Expected Frequency"], 10.0)
@@ -76,11 +76,11 @@ def test_rq1_chi_square_test() -> None:
     gender = result[result["Demographic"] == "Gender"].iloc[0]
     age = result[result["Demographic"] == "Age"].iloc[0]
 
-    assert np.isclose(gender["Chi-Square Statistic"], 7.5208333333)
+    assert np.isclose(gender["Test Statistic"], 7.5208333333)
     assert np.isclose(gender["P-Value"], 0.0060989459)
     assert gender["Degrees of Freedom"] == 1
 
-    assert np.isclose(age["Chi-Square Statistic"], 26.0869565217)
+    assert np.isclose(age["Test Statistic"], 26.0869565217)
     assert np.isclose(age["P-Value"], 0.00000216416)
     assert age["Degrees of Freedom"] == 2
 
@@ -112,10 +112,10 @@ def test_rq2_nonparametric_tests() -> None:
     assert result["Statistical Test"].tolist() == ["Mann-Whitney U Test",
                                                    "Kruskal-Wallis Test"]
 
-    assert np.isclose(result.loc[0, "Statistic"], 9.0)
+    assert np.isclose(result.loc[0, "Test Statistic"], 9.0)
     assert np.isclose(result.loc[0, "P-Value"], 0.1)
 
-    assert np.isclose(result.loc[1, "Statistic"], 3.60714)
+    assert np.isclose(result.loc[1, "Test Statistic"], 3.60714)
     assert np.isclose(result.loc[1, "P-Value"], 0.16471)
 
     assert result["N Groups"].tolist() == [2, 3]
@@ -146,10 +146,10 @@ def test_rq3_chi_square_test() -> None:
     assert result["Group"].tolist() == ["Young Adults", "Adults"]
     assert result["Degrees of Freedom"].tolist() == [1, 1]
 
-    assert np.isclose(result.loc[0, "Chi-Square Statistic"], 5.0)
+    assert np.isclose(result.loc[0, "Test Statistic"], 5.0)
     assert np.isclose(result.loc[0, "P-Value"], 0.0253473)
 
-    assert np.isclose(result.loc[1, "Chi-Square Statistic"], 0.0)
+    assert np.isclose(result.loc[1, "Test Statistic"], 0.0)
     assert np.isclose(result.loc[1, "P-Value"], 1.0)
 
     assert np.isclose(result["Adjusted Alpha"], 0.025).all()
@@ -191,9 +191,9 @@ def test_rq3_nonparametric_test() -> None:
     assert np.isclose(result.loc[0, "Mean Difference"], 40.0)
     assert np.isclose(result.loc[1, "Mean Difference"], 0.0)
 
-    assert np.isclose(result.loc[0, "Statistic"], 0.0)
+    assert np.isclose(result.loc[0, "Test Statistic"], 0.0)
     assert np.isclose(result.loc[0, "P-Value"], 0.1)
-    assert np.isclose(result.loc[1, "Statistic"], 4.5)
+    assert np.isclose(result.loc[1, "Test Statistic"], 4.5)
     assert np.isclose(result.loc[1, "P-Value"], 1.0)
 
     assert np.isclose(result["Adjusted Alpha"], 0.025).all()
