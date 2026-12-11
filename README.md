@@ -46,7 +46,7 @@ Ensure that the file paths in `part3_configuration.py` correspond to the locatio
 
 ### Instructions to Run the Project
 1. Clone or download the project repository.
-2. Install the required Python libraries listed in [Downloads & Installation](#downloads-installation).
+2. Install the required Python libraries listed in [Downloads & Installation](#downloads--installation).
 3. Ensure that the dataset paths in part3_configuration.py match their actual locations.
 4. Open a terminal and navigate to the project directory.
 5. Run the main program for data analysis:
