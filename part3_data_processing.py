@@ -20,6 +20,7 @@ def _load_data(demo_file: str, supl_file: str) -> pd.DataFrame:
     """
     demo_df = pd.read_sas(demo_file)
     supp_df = pd.read_sas(supl_file)
+
     return pd.merge(demo_df, supp_df, on="SEQN", how="inner")
 
 
@@ -32,7 +33,7 @@ def _filter_data(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
 
 
 def _replace_column_names(df: pd.DataFrame,
-                         column_mapping: dict[str, str]) -> pd.DataFrame:
+                          column_mapping: dict[str, str]) -> pd.DataFrame:
     """
     Replace the column names in the DataFrame based on the provided
     mapping dictionary. Return the DataFrame with updated column names.
@@ -40,10 +41,11 @@ def _replace_column_names(df: pd.DataFrame,
     return df.rename(columns=column_mapping)
 
 
-def _replace_column_values(df: pd.DataFrame, column: str,
-                          value_mapping: dict[str, dict[int,
-                                                        str | int | float]]
-                          ) -> pd.DataFrame:
+def _replace_column_values(df: pd.DataFrame,
+                           column: str,
+                           value_mapping: dict[str,
+                                               dict[int, str | int | float]]
+                           ) -> pd.DataFrame:
     """
     Replace the values in a specific column of the DataFrame based on
     the provided mapping dictionary. Return the DataFrame with updated
@@ -51,11 +53,13 @@ def _replace_column_values(df: pd.DataFrame, column: str,
     """
     df = df.copy()
     df[column] = df[column].replace(value_mapping)
+
     return df
 
 
-def _categorize_age(df: pd.DataFrame, age_bins: list[int | float],
-                   age_labels: list[str]) -> pd.DataFrame:
+def _categorize_age(df: pd.DataFrame,
+                    age_bins: list[int | float],
+                    age_labels: list[str]) -> pd.DataFrame:
     """
     Categorize the age values in the specified column of the DataFrame
     into defined age groups based on the provided bins and labels.
