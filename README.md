@@ -17,8 +17,42 @@ Software requirements:
     - Seaborn
     - SciPy
 
-Install required libraries using 'python -m pip install pandas numpy matplotlib seaborn scipy'
+Install required libraries using `python -m pip install pandas numpy matplotlib seaborn scipy`
 
 ### Project Files
+| File | Description |
+| --- | --- | --- |
+| `part3_configuration.py` | Defines dataset filenames, variable mappings, and demographic categories.
+| `part3_data_processing.py` | Loads, merges, filters, and prepares NHANES datasets for data analysis. |
+| `part3_main.py` | Coordinates the main data processing, analysis, and visualization workflow. |
+| `part3_data _analysis.py` | Calculates supplement-use prevalence and nutrient-intake statistics and generates visualizations for each research question. |
+| `part3_stats_testing.py` | Performs statistical tests and applies Bonferroni correction. |
+| `part3_test1.py` | Tests data processing functions using sample datasets and assertions. |
+| `part3_test2.py` | Tests statistical testing functions using sample datasets and assertions. |
+
+### Data Preparation
+The NHANES datasets required for the analysis are included in this repository:
+1. `DEMO_L.xpt`
+2. `DSQTOT_L.xpt`
+3. `P_DEMO.xpt`
+4. `P_DSQTOT.xpt`
+No additional dataset downloads are required.
+*Ensure that the file paths in `part3_configuration.py` correspond to the locations of these files in the repository.
 
 ### Instructions to Run the Project
+1. Clone or download the project repository.
+2. Install the required Python libraries listed in [Downloads & Installation](#downloads-installation).
+3. Ensure that the dataset paths in part3_configuration.py match their actual locations.
+4. Open a terminal and navigate to the project directory.
+5. Run the main program for data analysis:
+    `python part3_main.py`
+6. Run the statistical testing module:
+    `python part3_stats_testing.py`
+7. To verify the functionality of the project, execute the following test files by:
+    ```
+    python part3_test1.py
+    python part3_test2.py
+    ```
+> The test modules use sample datasets and assertions to verify data processing, statistical calculations, and analysis results. They also check whether visualization files are generated successfully.
+
+### Expected Output Files
